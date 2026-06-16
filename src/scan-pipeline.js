@@ -1,6 +1,8 @@
 const { checkNeweggSearch } = require("./stores/newegg");
+const { checkBestBuySearch } = require("./stores/bestbuy");
 const { validateListingTitle } = require("./validation");
 const { enrichNeweggListingIdentity } = require("./identity/newegg-ram");
+const { enrichBestBuyListingIdentity } = require("./identity/bestbuy-ram");
 const {
   dedupeValidListingsByProductKey,
   annotateResultsDedupe,
@@ -47,6 +49,9 @@ async function scrapeWatch(page, watch) {
     case "newegg":
       return { results: await checkNeweggSearch(page, watch) };
 
+    case "bestbuy":
+      return { results: await checkBestBuySearch(page, watch) };
+
     default:
       return { unknownStore: watch.store, results: [] };
   }
@@ -64,7 +69,9 @@ function validateListings(results, watch) {
 
 function enrichIdentity(results) {
   for (const result of results) {
+    // Each enricher is a no-op for listings from other stores.
     enrichNeweggListingIdentity(result);
+    enrichBestBuyListingIdentity(result);
   }
 
   return results;

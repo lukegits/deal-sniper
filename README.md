@@ -24,6 +24,8 @@ Node.js price watcher that scrapes configured store searches, logs results, and 
 
    Get a bot token from [@BotFather](https://t.me/BotFather). Your chat ID is the numeric ID of the chat or channel where alerts should go.
 
+4. (Optional) For Best Buy watches, register a free key at [developer.bestbuy.com](https://developer.bestbuy.com) and set `BESTBUY_API_KEY` in `.env`. Best Buy is queried through its **official API** — no browser, no GPU, and it avoids Best Buy's Akamai bot protection entirely. See [`docs/bestbuy-research-2026-06-16.md`](docs/bestbuy-research-2026-06-16.md). Smoke-test with `npm run smoke:bestbuy "DDR5 32GB"`.
+
 ## Browser mode
 
 Playwright runs **headless by default** (no window), including when `HEADLESS` is unset or set to `true`. That suits unattended runs on a server or with `npm run watch`.
@@ -77,10 +79,15 @@ Watches are a JSON array. Each entry needs:
 | Field | Required | Description |
 |-------|----------|-------------|
 | `name` | yes | Label for logs and alerts (e.g. `"DDR5 32GB Newegg Test"`). |
-| `store` | yes | Store adapter name. Currently only `"newegg"` is supported. |
-| `url` | yes | Page to open (for Newegg, a search results URL). |
+| `store` | yes | Store adapter name: `"newegg"` (browser) or `"bestbuy"` (official API). |
+| `url` | newegg | Page to open (Newegg search results URL). Required for `newegg`. |
+| `query` | bestbuy | Keyword search for the Best Buy API (e.g. `"DDR5 32GB"`). |
+| `categoryId` | no | Best Buy category id to scope the query (e.g. `"abcat0506000"` = Memory/RAM). |
+| `pageSize` / `maxPages` | no | Best Buy pagination (defaults `100` / `1`). |
 | `targetPrice` | no | Alert when a listing price is at or below this value (USD). |
-| `requirements` | no | Optional filters applied to scraped listing titles before candidate selection. |
+| `requirements` | no | Optional filters applied to listing titles before candidate selection. |
+
+For `bestbuy` watches, provide a `query` and/or `categoryId` instead of `url`. Best Buy listings are matched by SKU (`productKey` = `bestbuy:sku:<sku>`).
 
 ### Requirements (`requirements`)
 
