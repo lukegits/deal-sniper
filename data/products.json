@@ -22,5 +22,20 @@
       "allowedKitLayouts": ["2x32", "4x16"],
       "excludeTerms": ["SO-DIMM", "SODIMM", "Laptop", "Mac", "Server"]
     }
+  },
+  {
+    "name": "DDR5 32GB Best Buy",
+    "store": "bestbuy",
+    "query": "DDR5 32GB",
+    "categoryId": "abcat0506000",
+    "pageSize": 100,
+    "maxPages": 1,
+    "targetPrice": 80,
+    "requirements": {
+      "generation": "DDR5",
+      "totalCapacityGB": 32,
+      "allowedKitLayouts": ["2x16"],
+      "excludeTerms": ["SO-DIMM", "SODIMM", "Laptop", "Mac", "Server"]
+    }
   }
 ]
